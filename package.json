@@ -1,0 +1,25 @@
+{
+  "name": "base-ui-vs-ark-ui-combobox",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:analyze": "ANALYZE=true vite build",
+    "build:base-ui": "vite build --config vite.base-ui.config.js",
+    "build:ark-ui": "vite build --config vite.ark-ui.config.js",
+    "benchmark": "npm run build:base-ui && npm run build:ark-ui && node scripts/compare-sizes.js",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.1",
+    "rollup-plugin-visualizer": "^7.0.1",
+    "vite": "^8.0.8"
+  },
+  "dependencies": {
+    "@ark-ui/react": "^5.36.1",
+    "@base-ui-components/react": "^1.0.0-rc.0",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5"
+  }
+}
