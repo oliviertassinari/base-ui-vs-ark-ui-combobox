@@ -6,9 +6,10 @@
     "dev": "vite",
     "build": "vite build",
     "build:analyze": "ANALYZE=true vite build",
+    "build:native": "vite build --config vite.native.config.js",
     "build:base-ui": "vite build --config vite.base-ui.config.js",
     "build:ark-ui": "vite build --config vite.ark-ui.config.js",
-    "benchmark": "npm run build:base-ui && npm run build:ark-ui && node scripts/compare-sizes.js",
+    "benchmark": "npm run build:native && npm run build:base-ui && npm run build:ark-ui && node scripts/compare-sizes.js",
     "preview": "vite preview"
   },
   "devDependencies": {

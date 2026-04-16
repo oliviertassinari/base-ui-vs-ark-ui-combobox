@@ -1,3 +1,4 @@
+import NativeCombobox from './NativeCombobox.jsx'
 import BaseUICombobox from './BaseUICombobox.jsx'
 import ArkUICombobox from './ArkUICombobox.jsx'
 
@@ -8,6 +9,11 @@ export default function App() {
       <p style={{ color: '#666', marginBottom: '2rem' }}>
         Bundle size benchmark — run <code>npm run build</code> to analyze.
       </p>
+
+      <section style={{ marginBottom: '2rem' }}>
+        <h2 style={{ fontSize: '1.1rem', marginBottom: '1rem' }}>Native React (baseline)</h2>
+        <NativeCombobox />
+      </section>
 
       <section style={{ marginBottom: '2rem' }}>
         <h2 style={{ fontSize: '1.1rem', marginBottom: '1rem' }}>Base UI Combobox</h2>

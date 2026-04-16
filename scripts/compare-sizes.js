@@ -30,21 +30,36 @@ function fmt(bytes) {
   return `${(bytes / 1024).toFixed(2)} kB`
 }
 
-const baseDir = new URL('../dist/base-ui/assets', import.meta.url).pathname
-const arkDir = new URL('../dist/ark-ui/assets', import.meta.url).pathname
+function fmtDiff(bytes) {
+  return (bytes >= 0 ? '+' : '') + fmt(bytes)
+}
 
-const baseRaw = getDirSize(baseDir)
-const arkRaw = getDirSize(arkDir)
-const baseGzip = gzipSize(baseDir)
-const arkGzip = gzipSize(arkDir)
+const root = new URL('..', import.meta.url).pathname
+
+const entries = [
+  { label: 'Native React', dir: join(root, 'dist/native/assets') },
+  { label: 'Base UI', dir: join(root, 'dist/base-ui/assets') },
+  { label: 'Ark UI', dir: join(root, 'dist/ark-ui/assets') },
+]
+
+const results = entries.map(({ label, dir }) => ({
+  label,
+  raw: getDirSize(dir),
+  gzip: gzipSize(dir),
+}))
+
+const baseline = results[0]
 
 console.log('\n=== Combobox Bundle Size Comparison ===\n')
-console.log('Library        Raw size       Gzip size')
-console.log('─'.repeat(44))
-console.log(`Base UI        ${fmt(baseRaw).padEnd(15)}${fmt(baseGzip)}`)
-console.log(`Ark UI         ${fmt(arkRaw).padEnd(15)}${fmt(arkGzip)}`)
-console.log('─'.repeat(44))
-const rawDiff = arkRaw - baseRaw
-const gzipDiff = arkGzip - baseGzip
-console.log(`Difference     ${(rawDiff >= 0 ? '+' : '') + fmt(rawDiff).padEnd(14)} ${(gzipDiff >= 0 ? '+' : '') + fmt(gzipDiff)}`)
+console.log('Library          Raw size       Gzip size      +raw vs baseline  +gzip vs baseline')
+console.log('─'.repeat(84))
+for (const { label, raw, gzip } of results) {
+  const rawDiff = raw - baseline.raw
+  const gzipDiff = gzip - baseline.gzip
+  const diffStr = label === baseline.label
+    ? '—                 —'
+    : `${fmtDiff(rawDiff).padEnd(18)}${fmtDiff(gzipDiff)}`
+  console.log(`${label.padEnd(17)}${fmt(raw).padEnd(15)}${fmt(gzip).padEnd(15)}${diffStr}`)
+}
+console.log('─'.repeat(84))
 console.log()
